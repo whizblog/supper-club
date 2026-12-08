@@ -1,0 +1,42 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getPosts, formatDate, time, money } from '../../lib/content.js';
+import { withBase } from '../../lib/paths.js';
+import { renderMarkdown } from '../../../lib/markdown.mjs';
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => ({
+    params: { slug: post.slug },
+    props: { post, posts },
+  }));
+}
+const { post, posts } = Astro.props;
+---
+
+<Layout title={post.title} description={post.summary}>
+  <article class="detail dish-detail">
+    <a class="back" href={withBase('/#collection')}>
+      Back to the menu
+    </a>
+    <span class="eyebrow dish-category">{post.metadata.category}</span>
+    <h1>{post.title}</h1>
+    <p class="dek">{post.summary}</p>
+    <div class="dish-facts">
+      <strong>{money(post.metadata.price)}</strong>
+      <span>
+        {post.metadata.dietary.join(' · ') || 'Ask about adaptations'}
+      </span>
+    </div>
+    <div class="prose" set:html={renderMarkdown(post.content)} />
+    <aside class="allergen-note">
+      <h2>Ingredients & care</h2>
+      <p>
+        Listed allergens: {post.metadata.allergens.join(', ') || 'None listed'}.
+      </p>
+      <p>
+        Sample information only. For a real menu, check with the kitchen before
+        ordering.
+      </p>
+    </aside>
+  </article>
+</Layout>

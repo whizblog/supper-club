@@ -1,0 +1,122 @@
+[
+  {
+    "slug": "supper-club-tomatoes",
+    "title": "Tomatoes, still warm",
+    "summary": "Heirloom tomatoes, whipped white beans, basil oil.",
+    "content": "## Simple, in season\n\nRipe tomatoes need very little. We serve ours at room temperature over soft white beans with basil oil and toasted sourdough.\n\nThis fictional menu demonstrates a content model. A real restaurant should verify its ingredient, dietary, and allergen information.",
+    "status": "published",
+    "post_type": "post",
+    "pinned": false,
+    "featured_image": "",
+    "date": "2026-11-28T09:00:00Z",
+    "tags": ["starter-supper-club"],
+    "metadata": {
+      "starter": "supper-club",
+      "kind": "dish",
+      "category": "Small plates",
+      "price": 1200,
+      "dietary": ["vegan"],
+      "allergens": ["gluten"]
+    }
+  },
+  {
+    "slug": "supper-club-burrata",
+    "title": "Burrata & late peaches",
+    "summary": "Creamy burrata, grilled peaches, toasted almonds.",
+    "content": "## A meeting of seasons\n\nGrilled peaches bring a little smoke to cool burrata. A sharp dressing and toasted almonds keep it lively.\n\nAsk the restaurant team about ingredient changes and allergies when adapting this template to a real menu.",
+    "status": "published",
+    "post_type": "post",
+    "pinned": false,
+    "featured_image": "",
+    "date": "2026-11-25T09:00:00Z",
+    "tags": ["starter-supper-club"],
+    "metadata": {
+      "starter": "supper-club",
+      "kind": "dish",
+      "category": "Small plates",
+      "price": 1500,
+      "dietary": ["vegetarian"],
+      "allergens": ["milk", "nuts"]
+    }
+  },
+  {
+    "slug": "supper-club-risotto",
+    "title": "A very green risotto",
+    "summary": "Garden peas, courgette, lemon, aged cheese.",
+    "content": "## Good things take a little time\n\nA slow-cooked risotto finished with garden greens and a bright squeeze of lemon. Served as soon as it is ready.\n\nThe dish description lives in Markdown; category, price, and dietary labels are structured metadata.",
+    "status": "published",
+    "post_type": "post",
+    "pinned": false,
+    "featured_image": "",
+    "date": "2026-11-22T09:00:00Z",
+    "tags": ["starter-supper-club"],
+    "metadata": {
+      "starter": "supper-club",
+      "kind": "dish",
+      "category": "Mains",
+      "price": 2400,
+      "dietary": ["vegetarian"],
+      "allergens": ["milk"]
+    }
+  },
+  {
+    "slug": "supper-club-fish",
+    "title": "Market fish, brown butter",
+    "summary": "The day’s fish, new potatoes, capers and herbs.",
+    "content": "## From the market\n\nA changing fish dish with new potatoes and a caper butter. The exact fish belongs on your daily menu before service.\n\nThis demonstration is not a live restaurant menu.",
+    "status": "published",
+    "post_type": "post",
+    "pinned": false,
+    "featured_image": "",
+    "date": "2026-11-19T09:00:00Z",
+    "tags": ["starter-supper-club"],
+    "metadata": {
+      "starter": "supper-club",
+      "kind": "dish",
+      "category": "Mains",
+      "price": 2900,
+      "dietary": [],
+      "allergens": ["fish", "milk"]
+    }
+  },
+  {
+    "slug": "supper-club-aubergine",
+    "title": "Aubergine by the fire",
+    "summary": "Roasted aubergine, lentils, tahini, soft herbs.",
+    "content": "## Smoke and something bright\n\nRoasted aubergine with warm lentils and a generous spoon of tahini. Soft herbs and lemon bring everything together.\n\nPrepared slowly, shared easily.",
+    "status": "published",
+    "post_type": "post",
+    "pinned": false,
+    "featured_image": "",
+    "date": "2026-11-16T09:00:00Z",
+    "tags": ["starter-supper-club"],
+    "metadata": {
+      "starter": "supper-club",
+      "kind": "dish",
+      "category": "Mains",
+      "price": 2200,
+      "dietary": ["vegan"],
+      "allergens": ["sesame"]
+    }
+  },
+  {
+    "slug": "supper-club-cake",
+    "title": "Olive oil cake",
+    "summary": "A tender slice, berries, crème fraîche.",
+    "content": "## Always leave a little room\n\nOur fictional house cake is made for the last conversation at the table. A little fruit, a little cream, another cup of coffee.",
+    "status": "published",
+    "post_type": "post",
+    "pinned": false,
+    "featured_image": "",
+    "date": "2026-11-13T09:00:00Z",
+    "tags": ["starter-supper-club"],
+    "metadata": {
+      "starter": "supper-club",
+      "kind": "dish",
+      "category": "Something sweet",
+      "price": 900,
+      "dietary": ["vegetarian"],
+      "allergens": ["gluten", "egg", "milk"]
+    }
+  }
+]

@@ -1,0 +1,159 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Table from '../components/Table.astro';
+import { getPosts, money } from '../lib/content.js';
+import { withBase } from '../lib/paths.js';
+const posts = await getPosts();
+const categories = ['Small plates', 'Mains', 'Something sweet'];
+---
+
+<Layout>
+  <div class="supper-ribbon">
+    A NEIGHBORHOOD TABLE · SOMETHING GOOD IN SEASON · ALWAYS ROOM FOR ONE MORE
+  </div>
+  <section class="supper-hero">
+    <div class="supper-welcome">
+      <span class="eyebrow">A SMALL RESTAURANT. A GENEROUS TABLE.</span>
+      <h1>
+        Come hungry.
+        <br />
+        <em>Stay a little.</em>
+      </h1>
+      <p>
+        Seasonal plates, a glass of something lovely, and the good kind of
+        unhurried evening.
+      </p>
+      <div class="supper-actions">
+        <a class="button" href="#collection">
+          Take a look at the menu
+        </a>
+        <a href="#visit">Visit & hours</a>
+      </div>
+      <span class="supper-note">
+        An original fictional restaurant, served as a Whiz template.
+      </span>
+    </div>
+    <Table />
+  </section>
+  <section class="supper-story container">
+    <span class="eyebrow">FROM OUR KITCHEN</span>
+    <h2>
+      Good ingredients.
+      <br />
+      <em>Not much fuss.</em>
+    </h2>
+    <p>
+      We cook with the season and serve things made for sharing. A few familiar
+      favorites. Something new from the market. A reason to order one more plate
+      for the table.
+    </p>
+  </section>
+  <section class="menu-section container" id="collection">
+    <div class="menu-title">
+      <span class="eyebrow">AT THE TABLE</span>
+      <h2>The seasonal menu</h2>
+      <p>Cooked with care. Best enjoyed together.</p>
+    </div>
+    <div class="controls menu-controls" data-controls hidden>
+      <div class="menu-category-controls">
+        {['all', ...categories].map((c) => (
+          <button
+            type="button"
+            data-group="category"
+            data-filter={c}
+            aria-pressed={c === 'all'}
+          >
+            {c === 'all' ? 'Full menu' : c}
+          </button>
+        ))}
+      </div>
+      <div>
+        {['all', 'vegetarian', 'vegan'].map((d) => (
+          <button
+            type="button"
+            data-group="dietary"
+            data-filter={d}
+            aria-pressed={d === 'all'}
+          >
+            {d === 'all'
+              ? 'All dishes'
+              : d === 'vegetarian'
+                ? 'Vegetarian'
+                : 'Vegan'}
+          </button>
+        ))}
+      </div>
+      <span class="result-count" data-results aria-live="polite"></span>
+    </div>
+    <div class="menu-columns">
+      {categories.map((c) => (
+        <section class="menu-group" data-entry-group>
+          <h3>{c}</h3>
+          {posts
+            .filter((p) => p.metadata.category === c)
+            .map((p) => (
+              <article
+                class="menu-dish"
+                data-entry
+                data-category={c}
+                data-dietary={
+                  p.metadata.dietary.includes('vegan')
+                    ? 'vegan|vegetarian'
+                    : p.metadata.dietary.join('|')
+                }
+              >
+                <div>
+                  <h4>
+                    <a href={withBase('/menu/' + p.slug + '/')}>{p.title}</a>
+                  </h4>
+                  <span class="menu-price">{money(p.metadata.price)}</span>
+                </div>
+                <p>{p.summary}</p>
+                <span class="dietary">{p.metadata.dietary.join(' · ')}</span>
+              </article>
+            ))}
+        </section>
+      ))}
+    </div>
+    <p class="empty" data-empty hidden>
+      No dishes match both filters. Try the full menu or all dishes.
+    </p>
+    <p class="menu-note">
+      Prices in EUR · Fictional menu for demonstration. Ingredients and
+      allergens appear on each dish page.
+    </p>
+  </section>
+  <section class="visit-section" id="visit">
+    <div>
+      <span class="eyebrow">COME ON OVER</span>
+      <h2>
+        A seat.
+        <br />A plate.
+        <br />
+        <em>A good evening.</em>
+      </h2>
+      <p>
+        12 Orchard Lane
+        <br />
+        Example City
+      </p>
+    </div>
+    <div class="visit-hours">
+      <h3>At your service</h3>
+      <dl>
+        <dt>Wednesday – Friday</dt>
+        <dd>18:00 – 22:00</dd>
+        <dt>Saturday</dt>
+        <dd>12:00 – 22:00</dd>
+        <dt>Sunday</dt>
+        <dd>12:00 – 17:00</dd>
+        <dt>Monday & Tuesday</dt>
+        <dd>A little rest.</dd>
+      </dl>
+      <p>
+        This is a fictional restaurant. Adapt the location, hours, and contact
+        details for your own place.
+      </p>
+    </div>
+  </section>
+</Layout>
