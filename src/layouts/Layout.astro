@@ -28,7 +28,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       src={withBase('/theme.js')}
       data-theme-key={'whiz-theme:' + starter}
     ></script>
-    <script is:inline src={withBase('/interactions.js')} defer></script>
+    <script is:inline src={withBase('/interactions.js?v=task2')} defer></script>
   </head>
   <body>
     {import.meta.env.PUBLIC_DEMO === '1' && (

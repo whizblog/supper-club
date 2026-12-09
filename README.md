@@ -83,3 +83,13 @@ Serve `dist/` below the same path. A root deployment can leave `BASE_PATH` unset
 ## Appearance
 
 Use the visible **Light** and **Dark** controls. The first visit follows the operating system; an explicit choice is saved for this starter and retained across pages and reloads. Theme controls work even when browser storage is unavailable. A `?theme=light` or `?theme=dark` URL temporarily selects a theme without overwriting a saved choice, which also lets gallery previews match their surrounding theme.
+
+## Reader workspace
+
+A restaurant menu with dietary filters, dish quantities, a running bill, and per-guest cost.
+
+- Combined dietary filters
+- Table bill calculator
+- Per-guest split
+
+Whiz supplies the published Markdown and structured metadata. Reader preferences, notes, and progress are local to this device; exports download files without uploading them. No new API credentials or backend writes are introduced by these controls.

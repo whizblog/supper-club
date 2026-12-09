@@ -759,3 +759,169 @@ input::placeholder {
 .supper-club body {
   font-family: Georgia, 'Times New Roman', serif;
 }
+
+/* Task-first interface */
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+textarea {
+  width: 100%;
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  padding: 12px;
+  resize: vertical;
+}
+.task-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 20px;
+}
+.task-bar h1 {
+  font: 650 1.6rem/1.2 system-ui;
+  margin: 0;
+  letter-spacing: -0.04em;
+}
+.task-tools {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.task-tools button,
+.task-action {
+  border: 1px solid var(--line);
+  padding: 8px 12px;
+  background: var(--bg);
+  color: var(--ink);
+  border-radius: 4px;
+}
+.task-tools label {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.task-status {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.task-status:empty {
+  display: none;
+}
+.site-header {
+  padding-block: 16px;
+}
+.site-footer {
+  margin-top: 28px;
+  padding-block: 18px;
+}
+.page-note {
+  font-size: 0.875rem;
+}
+.demo-banner {
+  font-size: 12px;
+  padding-block: 5px;
+}
+@media (max-width: 600px) {
+  .task-bar {
+    align-items: start;
+  }
+  .task-bar h1 {
+    font-size: 1.35rem;
+  }
+  .task-tools {
+    gap: 8px;
+  }
+  .task-tools input {
+    min-width: 0;
+    max-width: 100%;
+  }
+}
+@media print {
+  .site-header,
+  .site-footer,
+  .demo-banner,
+  .task-tools,
+  .theme-switch {
+    display: none !important;
+  }
+}
+
+/* Task-first interface */
+.menu-section {
+  padding-top: 0;
+}
+.menu-columns {
+  margin-right: 280px;
+  grid-template-columns: 1fr 1fr;
+  gap: 35px;
+}
+.table-bill {
+  float: right;
+  width: 250px;
+  padding: 22px;
+  border: 2px solid var(--accent);
+  position: sticky;
+  top: 20px;
+}
+.table-bill h2 {
+  font-size: 1.4rem;
+  margin: 0;
+}
+.table-bill strong {
+  display: block;
+  font: 2rem Georgia;
+}
+.table-bill p {
+  font-size: 0.875rem;
+}
+.dish-quantity {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 10px;
+  font-size: 0.875rem;
+}
+.dish-quantity input,
+#table-guests {
+  width: 60px;
+  padding: 4px;
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+.service-hours {
+  padding-block: 24px;
+}
+@media (max-width: 1000px) {
+  .menu-columns {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 700px) {
+  .table-bill {
+    float: none;
+    width: auto;
+    position: static;
+    margin-bottom: 25px;
+  }
+  .menu-columns {
+    margin-right: 0;
+  }
+}

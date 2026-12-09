@@ -8,51 +8,19 @@ const categories = ['Small plates', 'Mains', 'Something sweet'];
 ---
 
 <Layout>
-  <div class="supper-ribbon">
-    A NEIGHBORHOOD TABLE · SOMETHING GOOD IN SEASON · ALWAYS ROOM FOR ONE MORE
-  </div>
-  <section class="supper-hero">
-    <div class="supper-welcome">
-      <span class="eyebrow">A SMALL RESTAURANT. A GENEROUS TABLE.</span>
-      <h1>
-        Come hungry.
-        <br />
-        <em>Stay a little.</em>
-      </h1>
-      <p>
-        Seasonal plates, a glass of something lovely, and the good kind of
-        unhurried evening.
-      </p>
-      <div class="supper-actions">
-        <a class="button" href="#collection">
-          Take a look at the menu
-        </a>
-        <a href="#visit">Visit & hours</a>
-      </div>
-      <span class="supper-note">
-        An original fictional restaurant, served as a Whiz template.
-      </span>
-    </div>
-    <Table />
-  </section>
-  <section class="supper-story container">
-    <span class="eyebrow">FROM OUR KITCHEN</span>
-    <h2>
-      Good ingredients.
-      <br />
-      <em>Not much fuss.</em>
-    </h2>
-    <p>
-      We cook with the season and serve things made for sharing. A few familiar
-      favorites. Something new from the market. A reason to order one more plate
-      for the table.
-    </p>
-  </section>
+  <div class="supper-ribbon">SUPPER CLUB / SEASONAL MENU / EUR</div>
+
   <section class="menu-section container" id="collection">
-    <div class="menu-title">
-      <span class="eyebrow">AT THE TABLE</span>
-      <h2>The seasonal menu</h2>
-      <p>Cooked with care. Best enjoyed together.</p>
+    <div class="task-bar">
+      <h1>The menu</h1>
+      <div class="task-tools">
+        <label>
+          Guests{' '}
+          <input id="table-guests" type="number" min="1" max="20" value="2" />
+        </label>
+        <button id="clear-table">Clear table</button>
+        <button id="print-menu">Print menu</button>
+      </div>
     </div>
     <div class="controls menu-controls" data-controls hidden>
       <div class="menu-category-controls">
@@ -85,6 +53,13 @@ const categories = ['Small plates', 'Mains', 'Something sweet'];
       </div>
       <span class="result-count" data-results aria-live="polite"></span>
     </div>
+    <aside class="table-bill" aria-live="polite">
+      <h2>Your table</h2>
+      <ul id="table-items"></ul>
+      <strong id="table-total">€0.00</strong>
+      <span id="table-split">€0.00 per guest</span>
+      <p>Local bill estimate · No order is sent.</p>
+    </aside>
     <div class="menu-columns">
       {categories.map((c) => (
         <section class="menu-group" data-entry-group>
@@ -110,6 +85,19 @@ const categories = ['Small plates', 'Mains', 'Something sweet'];
                 </div>
                 <p>{p.summary}</p>
                 <span class="dietary">{p.metadata.dietary.join(' · ')}</span>
+                <label class="dish-quantity">
+                  For the table{' '}
+                  <input
+                    type="number"
+                    min="0"
+                    max="20"
+                    value="0"
+                    data-dish={p.slug}
+                    data-title={p.title}
+                    data-price={p.metadata.price}
+                    aria-label={'Quantity of ' + p.title}
+                  />
+                </label>
               </article>
             ))}
         </section>
@@ -123,37 +111,16 @@ const categories = ['Small plates', 'Mains', 'Something sweet'];
       allergens appear on each dish page.
     </p>
   </section>
-  <section class="visit-section" id="visit">
-    <div>
-      <span class="eyebrow">COME ON OVER</span>
-      <h2>
-        A seat.
-        <br />A plate.
-        <br />
-        <em>A good evening.</em>
-      </h2>
-      <p>
-        12 Orchard Lane
-        <br />
-        Example City
-      </p>
-    </div>
-    <div class="visit-hours">
-      <h3>At your service</h3>
-      <dl>
-        <dt>Wednesday – Friday</dt>
-        <dd>18:00 – 22:00</dd>
-        <dt>Saturday</dt>
-        <dd>12:00 – 22:00</dd>
-        <dt>Sunday</dt>
-        <dd>12:00 – 17:00</dd>
-        <dt>Monday & Tuesday</dt>
-        <dd>A little rest.</dd>
-      </dl>
-      <p>
-        This is a fictional restaurant. Adapt the location, hours, and contact
-        details for your own place.
-      </p>
-    </div>
-  </section>
+  <details class="container service-hours">
+    <summary>Opening hours & location</summary>
+    <p>
+      12 Orchard Lane, Example City · Wednesday–Friday 18:00–22:00 · Saturday
+      12:00–22:00 · Sunday 12:00–17:00. Fictional restaurant.
+    </p>
+  </details>
+  <script
+    is:inline
+    type="module"
+    src={withBase('/workspace.js?v=task2')}
+  ></script>
 </Layout>
